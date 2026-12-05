@@ -10,7 +10,7 @@ How to fill this in
 - **Name:** Vaibhavi
 - **ID:** 261100660016
 - **Repository:** https://github.com/VaibhaviNayak10/cce5051-lab01-261100660016.git
-- **Final commit:** TODO  <!-- `git log -1 --format=%H` of your last commit -->
+- **Final commit:** c153f19852758644000d6e17d7e6df982e86b867
 - **Git version:** git version 2.53.0
 
 ---
@@ -19,36 +19,71 @@ How to fill this in
 
 **Conflicted `team.md` (with diff3 markers):**
 
-```text
-TODO
-```
+# Team
 
-**What base / ours / theirs represented here:** TODO
+<<<<<<< HEAD
+Lead: Veena
+||||||| 3201d77
+Lead: TBD
+=======
+Lead: Vaibhavi
+>>>>>>> feature/lead2
 
-**What `git merge --abort` restored and why it was safe:** TODO
+Repo: cce5051
 
+**What base / ours / theirs represented here:** 
+Base: Original version (Lead: TBD) before both branches were modified.
+Ours: Current branch (main) version (Lead: Veena).
+Theirs: Incoming branch (feature/lead2) version (Lead: Vaibhavi).
+
+**What `git merge --abort` restored and why it was safe:** 
+It cancelled the ongoing merge and restored the working tree to its state before the merge started.
+It was safe because it discarded only the incomplete merge changes, not the previously committed work.
 ## Exercise 2 · Multi-file conflicts
 
 **The `inventory.py` conflict as Git showed it:**
 
-```text
-TODO
-```
-
+<<<<<<< HEAD
+def total_value(items, discount_pct=0):
+    subtotal = sum(price * qty for price, qty in items)
+    return subtotal * (1 - discount_pct / 100)
+||||||| 4920ff2
+def total_value(items):
+    return sum(price * qty for price, qty in items)
+=======
+def total_value(items, tax_pct=0):
+    subtotal = sum(price * qty for price, qty in items)
+    return subtotal * (1 + tax_pct / 100)
+>>>>>>> feature/tax
 **My final `total_value`:**
 
-```python
-TODO
-```
+def total_value(items, discount_pct=0, tax_pct=0):
+    """Return the total value after discount and sales tax."""
+    subtotal = sum(line_total(p, q) for p, q in items)
+    discounted_total = subtotal * (100 - discount_pct) / 100
+    return round(discounted_total * (100 + tax_pct) / 100, 2)
 
-**Why side-picking would have been wrong for `config.ini`:** TODO
+**Why side-picking would have been wrong for `config.ini`:**
+Choosing either side completely would discard the other side's changes. We needed to keep both: currency = INR from the main branch , threshold = 3 from the tax branch
 
 **`git lg` after the merge and `./scripts/check.sh ex02`:**
 
-```text
-TODO
-```
+ea598a0 (HEAD -> main) Merge branch 'feature/tax'
+7991d1f Add percentage discount support
+a1b1c94 (feature/tax) Add sales tax support
+4920ff2 Initial inventory module
 
+== ex02 · multi-file conflicts
+  [PASS] main tip is a merge of feature/tax
+  [PASS] no conflict markers on main
+  [PASS] no merge in progress and working tree clean
+  [PASS] test_inventory.py passes
+  [PASS] both test_discount and test_tax kept
+  [PASS] discount AND tax both applied (100, -10%, +18% = 106.2)
+  [PASS] config.ini: currency = INR (main) and threshold = 3 (tax team)
+  [PASS] README keeps both the Discounts and Tax sections
+
+Result: 8 passed, 0 failed (git 2.53.0)
 ## Exercise 3 · Rebase with repeated conflicts
 
 **Where the rebase stopped, and why commit B didn't:** TODO
@@ -56,10 +91,21 @@ TODO
 **What *ours* / *theirs* meant at stop 1:** TODO
 
 **`git range-diff main ORIG_HEAD HEAD`:**
-
-```text
-TODO
-```
+1:  69aab5d ! 1:  f444c7b Add period to header
+    @@ report.py
+      
+      
+     -def header():
+    --    return "Monthly Report"
+    +-    return "Monthly Sales Report"
+     +def header(period):
+    -+    return f"Monthly Report - {period}"
+    ++    return f"Monthly Sales Report - {period}"
+      
+      
+      def body(rows):
+2:  b2cc98e = 2:  5286558 Add row summary
+3:  8800784 < -:  ------- Add page count to footer
 
 **Meaning of the `=` and `!` lines:** TODO
 
